@@ -1,0 +1,575 @@
+/* --- VARIABLES Y CONFIGURACIÓN GENERAL --- */
+:root {
+    --primary-color: #8B4513; /* Un tono café siena, elegante */
+    --secondary-color: #2E8B57; /* Verde mar, para acentos */
+    --background-color: #FDFBF7; /* Un blanco hueso muy suave */
+    --text-color: #333333;
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'Roboto', sans-serif;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- ENCABEZADO Y NAVEGACIÓN --- */
+.header {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #eee;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.nav-main a {
+    margin: 0 1rem;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-main a:hover, .nav-main a.active {
+    color: var(--primary-color);
+}
+
+.nav-icon {
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+/* --- SECCIÓN HERO (PÁGINA DE INICIO) --- */
+.hero {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://www.kukyflor.com/blog/wp-content/uploads/2018/04/Keukenhof.original.6040.jpg');
+    height: 80vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-family: var(--heading-font);
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+/* --- BOTONES --- */
+.btn {
+    padding: 0.8rem 1.8rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: white;
+    color: var(--primary-color);
+}
+.btn-primary:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+.btn-secondary:hover {
+    background-color: #256d44;
+}
+
+
+/* --- SECCIONES DE PRODUCTOS --- */
+.featured-products, .product-catalog {
+    padding: 4rem 0;
+}
+
+.featured-products h2, .shop-header h1 {
+    text-align: center;
+    font-family: var(--heading-font);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+/* --- ESTILOS DEL ENCABEZADO DE LA TIENDA (ACTUALIZADO CON VIDEO) --- */
+.shop-header {
+    background-color: #333; /* Color de respaldo si el video no carga */
+    padding: 5rem 0;
+    text-align: center;
+    position: relative; /* Clave para posicionar el video y el overlay */
+    overflow: hidden; /* Oculta cualquier parte del video que se desborde */
+    color: white; /* Cambiamos el color del texto a blanco para que resalte */
+}
+
+/* El contenedor del texto se pone por encima del video */
+.shop-header .container {
+    position: relative;
+    z-index: 3;
+}
+
+/* Estilos para el video de fondo */
+.shop-header-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centra el video perfectamente */
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 1; /* Lo pone en el fondo */
+}
+
+/* Overlay oscuro para mejorar la legibilidad del texto */
+.shop-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Overlay negro semi-transparente */
+    z-index: 2; /* Se pone entre el video y el texto */
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.product-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    margin: 1rem 0 0.5rem 0;
+}
+
+.product-card .price {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.product-card .btn {
+    width: 80%;
+    margin-bottom: 1.5rem;
+}
+
+/* --- FOOTER --- */
+/* --- FOOTER (ACTUALIZADO) --- */
+.footer {
+    background-color: #2c2c2c; /* Un gris oscuro más cálido */
+    color: #a9a9a9; /* Texto gris claro para buena legibilidad */
+    padding: 3rem 0 2rem 0;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Para que se adapte a pantallas pequeñas */
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #444;
+}
+
+.footer-section {
+    flex: 1; /* Permite que las secciones crezcan */
+    min-width: 280px; /* Ancho mínimo antes de que se apilen */
+}
+
+.footer-title {
+    font-family: var(--heading-font);
+    color: white;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.footer-about p {
+    line-height: 1.7;
+}
+
+.social-links a {
+    color: #a9a9a9;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    font-size: 0.9rem;
+}
+/* --- (NUEVO) ESTILOS PARA LA PÁGINA DE PEDIDO/CHECKOUT --- */
+.checkout-page {
+    padding: 4rem 0;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2 tercios para el form, 1 tercio para el resumen */
+    gap: 3rem;
+}
+
+.checkout-form h2 {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: var(--body-font);
+    font-size: 1rem;
+    box-sizing: border-box; /* Importante para que el padding no afecte el ancho */
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.checkout-summary {
+    background-color: #F4F1ED;
+    padding: 2rem;
+    border-radius: 10px;
+    height: fit-content; /* Para que el alto se ajuste al contenido */
+}
+
+.checkout-summary h3 {
+    font-family: var(--heading-font);
+    margin-top: 0;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1rem;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.summary-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* --- (NUEVO) ESTILOS PARA LA PÁGINA DE CONTACTO --- */
+.contact-page {
+    padding: 4rem 0;
+    background-color: #F4F1ED; /* Un fondo suave para diferenciar */
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas de igual tamaño */
+    gap: 3rem;
+    align-items: center; /* Alinea verticalmente el contenido */
+    background: white;
+    padding: 3rem;
+    border-radius: 10px;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Hace la imagen circular */
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.contact-presentation h2 {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+.contact-presentation h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.contact-info {
+    padding-left: 2rem;
+    border-left: 2px solid #eee; /* Línea divisoria sutil */
+}
+
+.contact-info h3 {
+    font-family: var(--heading-font);
+    font-size: 1.8rem;
+    margin-top: 0;
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.info-list li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.info-list a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.info-list a:hover {
+    text-decoration: underline;
+}
+
+.social-title {
+    margin-top: 2rem;
+}
+
+.social-links-contact a {
+    display: inline-block;
+    margin-right: 1rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.social-links-contact a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+
+/* --- (NUEVO) ESTILOS PARA EL BOTÓN DE MODO OSCURO --- */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.theme-switch {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.theme-switch:hover {
+    background-color: #f0f0f0;
+}
+
+/* --- (NUEVO) ESTILOS PARA EL MODO OSCURO --- */
+body.dark-mode {
+    --primary-color: #A0522D; /* Siena un poco más claro */
+    --secondary-color: #3CB371; /* Verde medio */
+    --background-color: #1a1a1a; /* Fondo casi negro */
+    --text-color: #e0e0e0; /* Texto gris claro */
+
+    /* Colores para elementos específicos */
+    --card-background: #2c2c2c;
+    --header-background: rgba(30, 30, 30, 0.8);
+    --footer-background: #111111;
+    --form-background: #2c2c2c;
+    --input-border: #555;
+}
+
+/* Aplicar transiciones suaves al cambiar de tema */
+body, .product-card, .header, .footer, .checkout-summary {
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Sobrescribir estilos para elementos específicos en modo oscuro */
+body.dark-mode .header {
+    background-color: var(--header-background);
+    border-bottom-color: #444;
+}
+
+body.dark-mode .logo a, 
+body.dark-mode .nav-main a,
+body.dark-mode .nav-icon {
+    color: var(--text-color);
+}
+
+body.dark-mode .nav-main a:hover, 
+body.dark-mode .nav-main a.active {
+    color: var(--secondary-color);
+}
+
+body.dark-mode .product-card {
+    background: var(--card-background);
+    border-color: #444;
+}
+
+body.dark-mode .product-card h3, 
+body.dark-mode .footer-title {
+    color: #ffffff;
+}
+
+body.dark-mode .footer {
+    background-color: var(--footer-background);
+}
+
+body.dark-mode .shop-header, 
+body.dark-mode .checkout-summary,
+body.dark-mode .contact-page,
+body.dark-mode .contact-grid {
+    background-color: var(--card-background);
+}
+
+body.dark-mode .form-group input, 
+body.dark-mode .form-group textarea {
+    background-color: #333;
+    border-color: var(--input-border);
+    color: var(--text-color);
+}
+
+body.dark-mode .theme-switch {
+    border-color: #555;
+}
+
+body.dark-mode .theme-switch:hover {
+    background-color: #333;
+}
+/* --- (NUEVO) ESTILOS PARA LOS FILTROS DE PRODUCTOS --- */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+    background-color: transparent;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    padding: 0.6rem 1.5rem;
+    font-family: var(--body-font);
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background-color: #f0f0f0;
+    border-color: #ccc;
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Aplicar estilos en modo oscuro */
+body.dark-mode .filter-btn {
+    color: var(--text-color);
+    border-color: #555;
+}
+
+body.dark-mode .filter-btn:hover {
+    background-color: #333;
+}
+
+body.dark-mode .filter-btn.active {
+    background-color: var(--secondary-color);
+    color: white;
+    border-color: var(--secondary-color);
+}
+
+.empty-filter-message {
+    grid-column: 1 / -1; /* Ocupa todo el ancho de la grilla */
+    text-align: center;
+    font-size: 1.2rem;
+    color: #888;
+    padding: 3rem;
+}

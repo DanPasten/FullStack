@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - Florería Florestavo</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Florestavo 🌿🌻</a>
+            </div>
+            <nav class="nav-main">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="tienda.html" class="nav-link">Ramos de mano</a>
+                <a href="Arreglos.html" class="nav-link active">Arreglos florales</a>
+                <a href="contacto.html" class="nav-link">Contacto</a>
+            </nav>
+            <div class="theme-switch-wrapper">
+                <button class="theme-switch" id="theme-toggle">🌙</button>
+            </div>
+            
+            <div class="nav-icons">
+                 </div>
+            <div class="nav-icons">
+                <a href="#" class="nav-icon">🛒 Carrito (<span id="cart-count">0</span>)</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="shop-header">
+    <video class="shop-header-video" autoplay muted loop playsinline>
+        <source src="https://cdn.pixabay.com/video/2019/01/25/20952-316083864_tiny.mp4" type="video/mp4">
+        Tu navegador no soporta videos HTML5.
+    </video>
+
+    <div class="container">
+        <h1>Nuestra Colección Completa</h1>
+        <p>Encuentra el arreglo perfecto para cada momento especial.</p>
+    </div>
+    </section>
+
+        <section class="product-catalog">
+            <div class="container">
+                <div class="filter-container">
+    <button class="filter-btn active" data-filter="todos">Todos</button>
+    <button class="filter-btn" data-filter="menos-de-35000">Menos de $35.000</button>
+    <button class="filter-btn" data-filter="entre-35-y-45">Entre $35.000 y $45.000</button>
+    <button class="filter-btn" data-filter="mas-de-45000">Más de $45.000</button>
+</div>
+
+                <div id="shop-product-grid" class="product-grid">
+                    </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section footer-about">
+                    <h4 class="footer-title">Florestavo 🌿🌻</h4>
+                    <p>
+                        Somos una florería apasionada por crear momentos inolvidables a través de arreglos únicos y flores frescas de la más alta calidad, seleccionadas con amor y dedicación.
+                    </p>
+                </div>
+
+                <div class="footer-section footer-social">
+                    <h4 class="footer-title">Síguenos en Redes</h4>
+                    <div class="social-links">
+                        <a href="#" title="Instagram">Instagram</a>
+                        <a href="#" title="Facebook">Facebook</a>
+                        <a href="#" title="Pinterest">Pinterest</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 El Jardín Florestavo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./Arreglos.js"></script>
+    <script src="./tienda.js"></script>
+    <script src="./main.js"></script>
+    <script src="./categorias.js"></script> 
+</body>
+</html>
+</body>
+</html>
